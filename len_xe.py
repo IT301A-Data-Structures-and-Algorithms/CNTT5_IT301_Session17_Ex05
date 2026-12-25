@@ -2,14 +2,19 @@ def boarding_order(app, counter):
     # Trộn hai list (giờ đặt, mã vé) đã xếp theo giờ; trả list mã vé.
     # Cùng giờ đặt thì vé bán qua ứng dụng lên xe trước.
     result = []
-    while app and counter:
-        if app[0] <= counter[0]:
-            result.append(app.pop(0)[1])
+    i, j = 0, 0
+    while i < len(app) and j < len(counter):
+        # Chỉ so giờ đặt; dấu <= để cùng giờ thì lấy vé ứng dụng trước.
+        if app[i][0] <= counter[j][0]:
+            result.append(app[i][1])
+            i += 1
         else:
-            result.append(counter.pop(0)[1])
-    for time, code in app:
+            result.append(counter[j][1])
+            j += 1
+    # Nối phần còn lại của cả hai nguồn (một trong hai đã hết).
+    for time, code in app[i:]:
         result.append(code)
-    for time, code in app:
+    for time, code in counter[j:]:
         result.append(code)
     return result
 
